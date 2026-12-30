@@ -567,7 +567,6 @@ h1,h2,h3{ color:var(--heading); letter-spacing:.2px; }
   <div class="topBarIconsRow">
     <span id="netStatusBadge" style="font-size:9.5px; font-weight:700; padding:3px 7px; border-radius:10px; white-space:nowrap; margin-right:auto;"></span>
     <span id="pendingSyncBadge" onclick="showPendingSyncOverlay()" style="display:none; background:#8A5A2B; color:#fff; font-size:9.5px; font-weight:700; padding:3px 7px; border-radius:10px; cursor:pointer;"></span>
-    <button type="button" class="darkModeBtn ampsBlink" id="learningHubBtn" onclick="openLearningHub()" aria-label="AMPS Academy" title="AMPS Academy">🎓</button>
     <button type="button" class="darkModeBtn" id="mediaLinkBtn" onclick="openMediaLink()" aria-label="Media Link" title="Media Link">📱</button>
     <button type="button" class="darkModeBtn" id="refreshBtn" onclick="refreshCurrentTab()" aria-label="Refresh data">🔄</button>
     <button type="button" class="darkModeBtn" id="displayMenuBtn" onclick="openDisplayMenu()" aria-label="Display settings" title="Display settings">🎨</button>
@@ -654,7 +653,6 @@ h1,h2,h3{ color:var(--heading); letter-spacing:.2px; }
 
   <button type="button" class="drawerGroupLabel drawerGroupToggle" onclick="toggleDrawerGroup('drawerGrp4')">⚙️ More <span class="drawerGroupArrow" id="drawerGrp4Arrow">▾</span></button>
   <div class="drawerGroup" id="drawerGrp4">
-    <button class="tabBtn" onclick="closeDrawer(); openLearningHub();">🎓 AMPS Academy</button>
     <button id="tabBtn15" class="tabBtn" onclick="showTab(15)">🎯 Teacher Quiz</button>
     <button id="tabBtn16" class="tabBtn" onclick="showTab(16)">💡 Share Ideas</button>
     <button id="tabBtn5" class="tabBtn" onclick="showTab(5)">💾 Backup</button>
