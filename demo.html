@@ -26996,6 +26996,54 @@ function pfImport(){
 })();
 </script>
 
+<style id="planLockStyle">
+#ampsPlanBar{position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:2147483600;display:flex;gap:6px;align-items:center;background:rgba(14,17,24,.94);color:#fff;padding:6px 10px;border-radius:30px;font-family:Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+#ampsPlanBar .lbl{font-size:11px;color:#ffd21a;font-weight:800;margin-right:2px}
+#ampsPlanBar button{border:0;border-radius:20px;padding:6px 12px;font-weight:800;font-size:12px;cursor:pointer;background:#2b3142;color:#cfd6e4}
+#ampsPlanBar button.on{background:#ffd21a;color:#111}
+.plan-locked{opacity:.4 !important;filter:grayscale(.5)}
+#ampsPlanToast{position:fixed;left:50%;bottom:44px;transform:translateX(-50%);background:#14233a;color:#fff;padding:12px 20px;border-radius:30px;font-family:Arial;font-size:14px;z-index:2147483601;box-shadow:0 6px 20px rgba(0,0,0,.45);opacity:0;transition:.25s;pointer-events:none;max-width:86%;text-align:center}
+#ampsPlanToast.show{opacity:1}
+</style>
+<div id="ampsPlanBar">
+  <span class="lbl">Demo plan:</span>
+  <button data-p="1" class="on" onclick="AMPS_setPlan(1)">Starter</button>
+  <button data-p="2" onclick="AMPS_setPlan(2)">Standard</button>
+  <button data-p="3" onclick="AMPS_setPlan(3)">Premium</button>
+</div>
+<div id="ampsPlanToast"></div>
+<script>
+(function(){
+  var L3=[/reminder/i,/\bsms\b/i,/staff/i,/salary/i,/canteen/i,/\bqr\b/i,/quiz/i,/activity media/i,/multi/i,/award/i,/payroll/i];
+  var L2=[/result/i,/\bdmc\b/i,/performa/i,/date sheet/i,/time table/i,/certificate/i,/bona ?fide/i,/character/i,/hope|surety/i,/letter/i,/parent/i,/expense/i,/profit/i,/ledger/i,/account/i,/homework/i,/educational/i,/diary/i];
+  function levelOf(t){ for(var i=0;i<L3.length;i++) if(L3[i].test(t)) return 3; for(var j=0;j<L2.length;j++) if(L2[j].test(t)) return 2; return 1; }
+  var PLAN=1, idxLevel={};
+  function toast(m){ var t=document.getElementById('ampsPlanToast'); if(!t) return; t.textContent=m; t.classList.add('show'); clearTimeout(t.__t); t.__t=setTimeout(function(){t.classList.remove('show');},2800); }
+  function apply(){
+    idxLevel={};
+    document.querySelectorAll('.tabBtn').forEach(function(b){
+      if(b.closest('#ampsPlanBar')) return;
+      var lvl=b.__lvl || (b.__lvl=levelOf((b.textContent||'').replace(/^\uD83D\uDD12\s*/,'')));
+      var m=(b.id||'').match(/tabBtn(\d+)/); if(m) idxLevel[+m[1]]=lvl;
+      var locked=lvl>PLAN;
+      b.classList.toggle('plan-locked',locked);
+      b.setAttribute('data-locked',locked?'1':'0');
+      if(locked && !b.__lk){ b.__lk=1; b.insertAdjacentText('afterbegin','\uD83D\uDD12 '); }
+      else if(!locked && b.__lk){ b.__lk=0; b.textContent=(b.textContent||'').replace(/^\uD83D\uDD12\s*/,''); }
+    });
+  }
+  window.AMPS_setPlan=function(p){ PLAN=p; document.querySelectorAll('#ampsPlanBar button').forEach(function(b){ b.classList.toggle('on',+b.getAttribute('data-p')===p); }); apply(); };
+  document.addEventListener('click', function(e){
+    var b=e.target.closest && e.target.closest('.tabBtn');
+    if(b && b.getAttribute('data-locked')==='1'){ e.preventDefault(); e.stopImmediatePropagation();
+      toast('\uD83D\uDD12 This feature is in the '+((b.__lvl===3)?'Premium':'Standard')+' plan. Switch the demo plan above to preview it.'); }
+  }, true);
+  function wrapShowTab(){ if(window.showTab && !window.showTab.__w){ var o=window.showTab; window.showTab=function(n){ if(idxLevel[n] && idxLevel[n]>PLAN){ toast('\uD83D\uDD12 This feature is in the '+((idxLevel[n]===3)?'Premium':'Standard')+' plan. Switch the demo plan above.'); return; } return o.apply(this,arguments); }; window.showTab.__w=1; } }
+  function boot(){ apply(); wrapShowTab(); }
+  if(document.readyState==='complete') setTimeout(boot,700); else window.addEventListener('load',function(){ setTimeout(boot,700); });
+  var n=0, iv=setInterval(function(){ apply(); wrapShowTab(); if(++n>8) clearInterval(iv); },900);
+})();
+</script>
 </body>
 </html>
 
