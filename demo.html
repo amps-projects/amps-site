@@ -27014,7 +27014,7 @@ function pfImport(){
 <div id="ampsPlanToast"></div>
 <script>
 (function(){
-  var L3=[/reminder/i,/\bsms\b/i,/staff/i,/salary/i,/canteen/i,/\bqr\b/i,/quiz/i,/activity media/i,/multi/i,/award/i,/payroll/i];
+  var L3=[/reminder/i,/\bsms\b/i,/staff/i,/salary/i,/canteen/i,/\bqr\b/i,/quiz/i,/activity media/i,/multi/i,/award/i,/payroll/i,/teacher attendance/i,/user management/i,/user activity/i,/teacher task/i,/office order/i,/my tabs/i];
   var L2=[/result/i,/\bdmc\b/i,/performa/i,/date sheet/i,/time table/i,/certificate/i,/bona ?fide/i,/character/i,/hope|surety/i,/letter/i,/parent/i,/expense/i,/profit/i,/ledger/i,/account/i,/homework/i,/educational/i,/diary/i];
   function levelOf(t){ for(var i=0;i<L3.length;i++) if(L3[i].test(t)) return 3; for(var j=0;j<L2.length;j++) if(L2[j].test(t)) return 2; return 1; }
   var PLAN=1, idxLevel={};
